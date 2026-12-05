@@ -22,13 +22,10 @@ class PortStatus:
 
     @staticmethod
     def get_net_port_status(options) -> dict:
-        tcp_opt = options.get("tcp", {})
-        udp_opt = options.get("udp", {})
-
         report = {"tcp": {}, "udp": {}}
         inode_hash = {"tcp": {}, "udp": {}}
 
-        if tcp_opt.get("enable"):
+        if "tcp" in options.protocols:
             with open("/proc/net/tcp", "r", encoding="utf-8") as tcp:
                 tcp.readline()
 
@@ -46,7 +43,7 @@ class PortStatus:
                     if status_hex == "07":
                         status = "CLOSE"
 
-                    if status != "LISTEN" and tcp_opt.get("listen_only"):
+                    if status != "LISTEN" and options.listen_only:
                         continue
 
                     local_address, port, sl, inode = PortStatus.__parse_address(parts)
@@ -59,7 +56,7 @@ class PortStatus:
 
                     inode_hash["tcp"][inode] = sl
 
-        if udp_opt.get("enable"):
+        if "udp" in options.protocols:
             with open("/proc/net/udp", "r", encoding="utf-8") as udp:
                 udp.readline()
 
@@ -73,7 +70,7 @@ class PortStatus:
                     if status_hex == "07":
                         status = "UNCONN"
 
-                    if status != "CONN" and udp_opt.get("conn_only"):
+                    if status != "CONN" and options.listen_only:
                         continue
 
                     local_address, port, sl, inode = PortStatus.__parse_address(parts)

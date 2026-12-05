@@ -15,8 +15,6 @@ from sysreport.utils.system import SystemSpecs
 class ReportCollector:
     @staticmethod
     def collect(args, config) -> dict:
-        options = config.get("options")
-
         VALID_FIELDS = ("all", "cpu", "mem", "system", "disk", "power", "net", "ports")
 
         fields = args.collect.split(",")
@@ -57,8 +55,7 @@ class ReportCollector:
             report["network"] = NetworkStatus.get_network_report()
 
         if "ports" in fields or "all" in fields:
-            ports_config = options.get("ports", {})
-            report["ports"] = PortStatus.get_net_port_status(ports_config)
+            report["ports"] = PortStatus.get_net_port_status(config.ports)
 
         if "power" in fields or "all" in fields:
             report["power_supply"] = PowerSupplyStatus.get_power_supply_report()
