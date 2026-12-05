@@ -3,7 +3,6 @@ import tomllib
 
 from sysreport.config.defaults import DEFAULT_CONFIG_FILE_CONTENT
 
-
 CONFIG_PATH = f"{os.environ.get('HOME')}/.config/sysreport/"
 FILE_PATH = f"{CONFIG_PATH}/sysreport.toml"
 
