@@ -14,7 +14,9 @@ from sysreport.config.models import (
     MemoryConfig,
     NetworkConfig,
     PortsConfig,
+    PortsProtocolEnum,
     PowerSupplyConfig,
+    PowerSupplyTypeEnum,
     SystemConfig,
 )
 
@@ -24,6 +26,30 @@ def get_or_default(d, field, valid_type, default):
     if not isinstance(value, valid_type):
         return default
     return value
+
+
+def get_or_default_array(d, field, valid_type, default):
+    values = get_or_default(d, field, list, default)
+    for v in values:
+        if not isinstance(v, valid_type):
+            values.remove(v)
+
+    if not values:
+        return default
+
+    return values
+
+
+def get_or_default_array_enum(d, field, valid_enum, default):
+    values = list(set(get_or_default(d, field, list, default)))
+    for v in values:
+        if v not in valid_enum:
+            values.remove(v)
+
+    if not values:
+        return default
+
+    return values
 
 
 class ConfigValidator:
@@ -84,10 +110,10 @@ class ConfigValidator:
 
     @staticmethod
     def __validate_disk(disk) -> DiskConfig:
-        extra_disks = get_or_default(
+        extra_disks = get_or_default_array(
             disk,
             "extra_disks",
-            type(DEFAULT_DISK_CONFIG["extra_disks"]),
+            str,
             DEFAULT_DISK_CONFIG["extra_disks"],
         )
         device_mounted = get_or_default(
@@ -130,10 +156,10 @@ class ConfigValidator:
 
     @staticmethod
     def __validate_ports(ports) -> PortsConfig:
-        protocols = get_or_default(
+        protocols = get_or_default_array_enum(
             ports,
             "protocols",
-            type(DEFAULT_PORTS_CONFIG["protocols"]),
+            [e.value for e in PortsProtocolEnum],
             DEFAULT_PORTS_CONFIG["protocols"],
         )
         listen_only = get_or_default(
@@ -147,10 +173,10 @@ class ConfigValidator:
 
     @staticmethod
     def __validate_power(power) -> PowerSupplyConfig:
-        device_types = get_or_default(
+        device_types = get_or_default_array_enum(
             power,
             "device_types",
-            type(DEFAULT_POWER_CONFIG["device_types"]),
+            [e.value for e in PowerSupplyTypeEnum],
             DEFAULT_POWER_CONFIG["device_types"],
         )
 
