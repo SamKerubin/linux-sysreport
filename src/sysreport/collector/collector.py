@@ -55,7 +55,9 @@ class ReportCollector:
             report["ports"] = PortStatus.get_net_port_status(config.ports)
 
         if "power" in fields or "all" in fields:
-            report["power_supply"] = PowerSupplyStatus.get_power_supply_report()
+            report["power_supply"] = PowerSupplyStatus.get_power_supply_report(
+                config.power
+            )
 
         if "system" in fields or "all" in fields:
             report["system"] = SystemSpecs.get_system_specs_report()

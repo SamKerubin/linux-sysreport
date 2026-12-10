@@ -77,7 +77,7 @@ class PowerSupplyStatus:
         return properties
 
     @staticmethod
-    def get_power_supply_report() -> list[dict[str, str | int]]:
+    def get_power_supply_report(options) -> list[dict[str, str | int]]:
         report = []
 
         BASE_PATH = "/sys/class/power_supply/"
