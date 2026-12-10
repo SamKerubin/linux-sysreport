@@ -60,7 +60,7 @@ class ReportCollector:
             )
 
         if "system" in fields or "all" in fields:
-            report["system"] = SystemSpecs.get_system_specs_report()
+            report["system"] = SystemSpecs.get_system_specs_report(config.system)
 
         t2 = time.time()
 
