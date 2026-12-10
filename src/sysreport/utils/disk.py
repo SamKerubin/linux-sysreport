@@ -17,17 +17,36 @@ class DiskUsage:
         return mount_device, disk_fs_type
 
     @staticmethod
-    def get_disk_usage_report(path) -> dict[str, str | int]:
+    def __report_disk(path, options) -> dict | str:
         report = {}
 
-        disk_metadata = os.statvfs(path)
-
         mount_device, disk_fs_type = DiskUsage.__parse_device_properties(path)
+        if not mount_device:
+            return "Not a mounted device"
+
+        disk_metadata = os.statvfs(path)
 
         report["total_space"] = disk_metadata.f_blocks * disk_metadata.f_frsize
         report["free_space"] = disk_metadata.f_bfree * disk_metadata.f_frsize
         report["usable_space"] = disk_metadata.f_bavail * disk_metadata.f_frsize
-        report["mount_device"] = mount_device
-        report["disk_fs_type"] = disk_fs_type
+
+        if options.device_mounted:
+            report["mount_device"] = mount_device
+
+        if options.fs:
+            report["disk_fs_type"] = disk_fs_type
+
+        return report
+
+    @staticmethod
+    def get_disk_usage_report(options) -> dict:
+        report = {}
+        report["/"] = DiskUsage.__report_disk("/", options)
+
+        if options.try_boot and os.path.exists("/sys/firmware/efi"):
+            report["/boot"] = DiskUsage.__report_disk("/boot", options)
+
+        for disk in options.extra_disks:
+            report[disk] = DiskUsage.__report_disk(disk, options)
 
         return report

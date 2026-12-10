@@ -43,10 +43,7 @@ class ReportCollector:
             report["cpu"] = CPUInfo.get_cpu_info_report(config.cpu)
 
         if "disk" in fields or "all" in fields:
-            report["disk"] = {}
-            report["disk"]["/"] = DiskUsage.get_disk_usage_report("/")
-            if os.path.exists("/sys/firmware/efi"):
-                report["disk"]["/boot"] = DiskUsage.get_disk_usage_report("/boot")
+            report["disk"] = DiskUsage.get_disk_usage_report(config.disk)
 
         if "mem" in fields or "all" in fields:
             report["memory"] = MemoryUsage.get_memory_report()
