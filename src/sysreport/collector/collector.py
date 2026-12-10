@@ -40,7 +40,7 @@ class ReportCollector:
         report["metadata"] = {}
 
         if "cpu" in fields or "all" in fields:
-            report["cpu"] = CPUInfo.get_cpu_info_report()
+            report["cpu"] = CPUInfo.get_cpu_info_report(config.cpu)
 
         if "disk" in fields or "all" in fields:
             report["disk"] = {}
