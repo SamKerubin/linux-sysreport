@@ -7,6 +7,9 @@ dependencies = [
   "pyinstaller>=6.22.3",
 ]
 
+[project.scripts]
+sysreport = "sysreport.core:main"
+
 [dependency-groups]
 dev = [
   "ruff>=0.3.0"
