@@ -89,7 +89,7 @@ class NetworkStatus:
         return activity
 
     @staticmethod
-    def get_network_report() -> dict:
+    def get_network_report(options) -> dict:
         NET_DEV_BASE_PATH = "/sys/class/net/"
         if not os.path.exists(NET_DEV_BASE_PATH):
             return {"network": "Network is unreachable"}

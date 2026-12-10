@@ -49,7 +49,7 @@ class ReportCollector:
             report["memory"] = MemoryUsage.get_memory_report(config.memory)
 
         if "net" in fields or "all" in fields:
-            report["network"] = NetworkStatus.get_network_report()
+            report["network"] = NetworkStatus.get_network_report(config.network)
 
         if "ports" in fields or "all" in fields:
             report["ports"] = PortStatus.get_net_port_status(config.ports)
