@@ -46,7 +46,7 @@ class ReportCollector:
             report["disk"] = DiskUsage.get_disk_usage_report(config.disk)
 
         if "mem" in fields or "all" in fields:
-            report["memory"] = MemoryUsage.get_memory_report()
+            report["memory"] = MemoryUsage.get_memory_report(config.memory)
 
         if "net" in fields or "all" in fields:
             report["network"] = NetworkStatus.get_network_report()
